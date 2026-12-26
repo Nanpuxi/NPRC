@@ -1,0 +1,5 @@
+{
+  "name": "验证-基础色快照base",
+  "description": "验证 relatedLines[].color.base（签名时刻的未淡化基础色快照）：与“验证-线路色引用ref”互为对照——线路淡化后本样式的站点颜色保持不变（烘焙快照不随淡化更新，文档 4.1 约束 7 的显式局限）。本样式不渲染换乘团。",
+  "code": "// 验证 relatedLines[].color.base（签名时刻未淡化快照，不随淡化更新）\n// 与 verify-lineref 互为对照（文档 4.1 约束 7 的显式局限）\nregister('staStyle', {\n    id: 'verify-basecolor',\n    displayName: '验证-基础色快照base',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        var l = info.relatedLines[0]\n        ctx.beginPath()\n        ctx.arc(x, y, 6 * info.size, 0, Math.PI * 2)\n        ctx.fillStyle = l ? l.color.base : '#999999'\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

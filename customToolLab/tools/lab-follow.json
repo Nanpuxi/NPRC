@@ -1,0 +1,7 @@
+[
+  {
+    "name": "lab-follow",
+    "summary": "lab 示例：activeOverlay 选中态高亮（覆盖能力①②与 frame.selection）",
+    "code": "register('customTool', {\n    id: 'lab-follow',\n    displayName: 'lab 选中跟随示例',\n    ui: [\n        { kind: 'param', name: 'radius', label: '高亮半径', type: 'number', default: 14, min: 4, max: 60, step: 1 },\n    ],\n    needs: ['points', 'cvsSize'],\n    layer: 'activeOverlay',\n    draw(data, ctx, frame, values) {\n        const sel = frame.selection\n        if (!sel) return\n        const pts = data.points || []\n        const byId = {}\n        for (const p of pts) byId[p.id] = p\n        const r = Number(values.radius) || 14\n        const drawRing = (p) => {\n            if (!p) return\n            ctx.strokeStyle = '#e02020'\n            ctx.lineWidth = 2\n            ctx.beginPath()\n            ctx.arc(p.pos[0], p.pos[1], r, 0, Math.PI * 2)\n            ctx.stroke()\n        }\n        if (sel.activePtId !== undefined) drawRing(byId[sel.activePtId])\n        for (const id of sel.selectedPtIds || []) drawRing(byId[id])\n    },\n})\nawait new Promise(() => {})"
+  }
+]

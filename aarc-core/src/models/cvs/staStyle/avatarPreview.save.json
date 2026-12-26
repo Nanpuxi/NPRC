@@ -1,0 +1,203 @@
+{
+    "lines": [
+        {
+            "id": 9,
+            "pts": [
+                21,
+                7,
+                13,
+                18
+            ],
+            "name": "",
+            "nameSub": "",
+            "nameShort": "A",
+            "color": "#FF9191",
+            "type": 0
+        },
+        {
+            "id": 12,
+            "pts": [
+                22,
+                10,
+                11,
+                23
+            ],
+            "name": "",
+            "nameSub": "",
+            "nameShort": "B",
+            "color": "#87CBFF",
+            "type": 0
+        },
+        {
+            "id": 15,
+            "pts": [
+                17,
+                13,
+                14,
+                16
+            ],
+            "name": "",
+            "nameSub": "",
+            "nameShort": "C",
+            "color": "#DF85FF",
+            "type": 0,
+            "width": 1,
+            "style": 0,
+            "ptNameSize": 0,
+            "ptNameSSize": 0,
+            "ptNameSnapSize": 0,
+            "ptSnapSize": 0,
+            "ptSize": 0,
+            "zIndex": 0
+        }
+    ],
+    "points": [
+        {
+            "id": 7,
+            "pos": [
+                75,
+                100
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "9": "02"
+            }
+        },
+        {
+            "id": 10,
+            "pos": [
+                100,
+                100
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "12": "02"
+            }
+        },
+        {
+            "id": 11,
+            "pos": [
+                150,
+                225
+            ],
+            "dir": 1,
+            "sta": 1,
+            "staNumberPerLine": {
+                "12": "03"
+            }
+        },
+        {
+            "id": 13,
+            "pos": [
+                75,
+                275
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "9": "03",
+                "15": "02"
+            }
+        },
+        {
+            "id": 14,
+            "pos": [
+                275,
+                275
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "15": "03"
+            }
+        },
+        {
+            "id": 16,
+            "pos": [
+                375,
+                275
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "15": "04"
+            }
+        },
+        {
+            "id": 17,
+            "pos": [
+                -25,
+                275
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "15": "01"
+            }
+        },
+        {
+            "id": 18,
+            "pos": [
+                75,
+                400
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "9": "04"
+            }
+        },
+        {
+            "id": 21,
+            "pos": [
+                75,
+                -25
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "9": "01"
+            }
+        },
+        {
+            "id": 22,
+            "pos": [
+                100,
+                -25
+            ],
+            "dir": 0,
+            "sta": 1,
+            "staNumberPerLine": {
+                "12": "01"
+            }
+        },
+        {
+            "id": 23,
+            "pos": [
+                325,
+                400
+            ],
+            "dir": 1,
+            "sta": 1,
+            "staNumberPerLine": {
+                "12": "04"
+            }
+        }
+    ],
+    "cvsSize": [
+        350,
+        350
+    ],
+    "textTags": [],
+    "idIncre": 24,
+    "dataSources": [],
+    "meta": {
+        "lineStylesVersion": 1,
+        "textTagIconsVersion": 1,
+        "patternsVersion": 0,
+        "chatEnabled": false,
+        "collabEnabled": false
+    }
+}

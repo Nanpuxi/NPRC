@@ -1,0 +1,5 @@
+{
+  "name": "验证-尺寸倍率size",
+  "description": "验证 StaPointInfo.size（= getLinesDecidedPtSize）：紫色圆半径与 size 成正比。修改线路的站点尺寸（ptSize）后，对应线路上的点应同步缩放，不同 size 的点大小差异明显。本样式不渲染换乘团。",
+  "code": "// 验证 StaPointInfo.size（= getLinesDecidedPtSize）：圆半径与 size 成正比\nregister('staStyle', {\n    id: 'verify-size',\n    displayName: '验证-尺寸倍率size',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        ctx.beginPath()\n        ctx.arc(x, y, 5 * info.size, 0, Math.PI * 2)\n        ctx.fillStyle = '#6a1b9a'\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

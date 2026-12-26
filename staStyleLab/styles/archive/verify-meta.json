@@ -1,0 +1,5 @@
+{
+  "name": "验证-meta接口链路",
+  "description": "验证 meta() 经 staStyleHost.styleMetas 批量 invoke 的取值与校验链路（文档 5.6）：渲染为正常青色小圆，控制台不应出现 styleMetas 校验失败的 warn。注意 workers 尚未消费 meta（hitRadius/omitPadding/nameSize 暂不影响点击命中/视口剔除/站名缩放），本样式仅验证取值链路不报错。本样式不渲染换乘团。",
+  "code": "// 验证 meta() 经 staStyleHost.styleMetas 批量 invoke 的取值与校验链路（文档 5.6）。\n// 注意：workers 尚未消费 meta（hitRadius/omitPadding/nameSize 不影响命中/剔除/站名），\n// 本样式仅验证链路不报错——渲染为正常青色小圆，控制台不应出现 styleMetas 校验 warn\nregister('staStyle', {\n    id: 'verify-meta',\n    displayName: '验证-meta接口链路',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        ctx.beginPath()\n        ctx.arc(x, y, 5 * info.size, 0, Math.PI * 2)\n        ctx.fillStyle = '#00838f'\n        ctx.fill()\n    },\n    drawCluster: function () {},\n    meta: function (info) {\n        var s = info.size || info.maxStaSize || 1\n        return { hitRadius: 20 * s, omitPadding: 30 * s, nameSize: 2 }\n    }\n})\n"
+}

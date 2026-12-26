@@ -1,0 +1,5 @@
+{
+  "name": "验证-active宿主兜底",
+  "description": "验证 active 宿主兜底机制（文档 4.1 要点）：平时点显示灰色小点；选中/拖动中的点应回退为 default 样式外观（而非本样式的红色大圈）——SandboxedStaStyle 对 active 单元不积累录制请求、由宿主本地兜底。松开选择后恢复灰点。若选中的点出现红圈，说明 active 分支被异常执行。本样式不渲染换乘团。",
+  "code": "// 验证 active 宿主兜底机制（文档 4.1 要点）：\n// 本样式的 active 分支（大红圈）正常应不可见——SandboxedStaStyle 对 active 单元\n// 不积累录制请求、当帧由宿主以 default 兜底\nregister('staStyle', {\n    id: 'verify-active',\n    displayName: '验证-active宿主兜底',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1], s = info.size\n        if (info.active) {\n            ctx.beginPath()\n            ctx.arc(x, y, 10 * s, 0, Math.PI * 2)\n            ctx.lineWidth = 3 * s\n            ctx.strokeStyle = '#e02020'\n            ctx.stroke()\n            return\n        }\n        ctx.beginPath()\n        ctx.arc(x, y, 4 * s, 0, Math.PI * 2)\n        ctx.fillStyle = '#757575'\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

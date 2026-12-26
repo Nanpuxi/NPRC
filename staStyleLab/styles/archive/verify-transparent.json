@@ -1,0 +1,5 @@
+{
+  "name": "验证-透明模式transparentMode",
+  "description": "验证 frame.transparentMode：透明模式关闭时团轮廓为绿色，开启时变为红色。切换渲染选项中的透明模式应立即切换颜色——transparentMode 属于团级录制指纹，切换会触发重录（文档 4.3）。本样式不渲染点。",
+  "code": "// 验证 frame.transparentMode：透明模式关闭时团轮廓绿色、开启时红色\n// （transparentMode 属于团级录制指纹，切换应触发重录，文档 4.3）\nregister('staStyle', {\n    id: 'verify-transparent',\n    displayName: '验证-透明模式transparentMode',\n    drawPoint: function () {},\n    drawCluster: function (info, layers, frame) {\n        if (info.ill) return\n        var ctx = layers.body\n        ctx.beginPath()\n        ctx.moveTo(info.outline[0][0], info.outline[0][1])\n        for (var i = 1; i < info.outline.length; i++)\n            ctx.lineTo(info.outline[i][0], info.outline[i][1])\n        ctx.closePath()\n        ctx.lineWidth = 3\n        ctx.strokeStyle = frame.transparentMode ? '#e02020' : '#2e7d32'\n        ctx.stroke()\n    }\n})\n"
+}

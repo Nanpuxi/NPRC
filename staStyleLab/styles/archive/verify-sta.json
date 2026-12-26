@@ -1,0 +1,5 @@
+{
+  "name": "验证-点类型sta",
+  "description": "验证 StaPointInfo.sta：车站点(sta=1)显示蓝色实心圆，普通点(plain=0)显示灰色小十字。切换点的“设为车站”应立即变化。注意“无车站线型”上的点 sta 可能被渲染流程自动改写，以实际显示为准。本样式不渲染换乘团。",
+  "code": "// 验证 StaPointInfo.sta：车站点(sta=1)蓝色实心圆，普通点(plain=0)灰色小十字\nregister('staStyle', {\n    id: 'verify-sta',\n    displayName: '验证-点类型sta',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1], s = info.size\n        if (info.sta === 1) {\n            ctx.beginPath()\n            ctx.arc(x, y, 6 * s, 0, Math.PI * 2)\n            ctx.fillStyle = '#1565c0'\n            ctx.fill()\n        } else {\n            var r = 4 * s\n            ctx.lineWidth = 1.2 * s\n            ctx.strokeStyle = '#777777'\n            ctx.beginPath()\n            ctx.moveTo(x - r, y)\n            ctx.lineTo(x + r, y)\n            ctx.moveTo(x, y - r)\n            ctx.lineTo(x, y + r)\n            ctx.stroke()\n        }\n    },\n    drawCluster: function () {}\n})\n"
+}

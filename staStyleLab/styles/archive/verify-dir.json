@@ -1,0 +1,5 @@
+{
+  "name": "验证-点方向dir",
+  "description": "验证 StaPointInfo.dir：dir=vertical(0) 的点渲染为竖直红短线，dir=incline(1) 渲染为 45° 红斜线。在编辑器中切换点的“方向”属性应立即变化。本样式不渲染换乘团（聚焦点级验证）。",
+  "code": "// 验证 StaPointInfo.dir：dir=vertical(0) → 竖直红短线；dir=incline(1) → 45° 红斜线\nregister('staStyle', {\n    id: 'verify-dir',\n    displayName: '验证-点方向dir',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        var r = 6 * info.size\n        ctx.lineWidth = 1.5 * info.size\n        ctx.lineCap = 'round'\n        ctx.strokeStyle = '#e02020'\n        ctx.beginPath()\n        if (info.dir === 0) {\n            ctx.moveTo(x, y - r)\n            ctx.lineTo(x, y + r)\n        } else {\n            var d = r * 0.7071\n            ctx.moveTo(x - d, y - d)\n            ctx.lineTo(x + d, y + d)\n        }\n        ctx.stroke()\n    },\n    drawCluster: function () {}\n})\n"
+}

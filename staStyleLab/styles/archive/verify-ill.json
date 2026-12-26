@@ -1,0 +1,5 @@
+{
+  "name": "验证-退化团ill",
+  "description": "验证 ill 退化团分支（几何退化、outline 不可靠，退化形态画法由样式负责，文档第 3 节）：全部成员点重合的团显示紫色 X，正常团不渲染。把换乘团的成员点拖到完全重合（或令链接两端点重合）应出现 X。本样式不渲染点。",
+  "code": "// 验证 ill 退化团分支（几何退化、outline 不可靠，画法由样式负责，文档第 3 节）：\n// 全部成员点重合的团显示紫色 X，正常团不渲染\nregister('staStyle', {\n    id: 'verify-ill',\n    displayName: '验证-退化团ill',\n    drawPoint: function () {},\n    drawCluster: function (info, layers) {\n        if (!info.ill) return\n        var x = info.outline[0][0], y = info.outline[0][1]\n        var r = 8\n        var ctx = layers.body\n        ctx.lineWidth = 2.5\n        ctx.lineCap = 'round'\n        ctx.strokeStyle = '#8e24aa'\n        ctx.beginPath()\n        ctx.moveTo(x - r, y - r)\n        ctx.lineTo(x + r, y + r)\n        ctx.moveTo(x + r, y - r)\n        ctx.lineTo(x - r, y + r)\n        ctx.stroke()\n    }\n})\n"
+}

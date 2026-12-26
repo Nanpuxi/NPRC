@@ -1,0 +1,5 @@
+{
+  "name": "验证-atPt逐点决议",
+  "description": "验证 line ref 的 atPt 参数（团内空间差异化淡化，2026-10-20 实施，文档 8.3-2 末条）：团内每个成员点位置画以其首条线路颜色填充的小圆，按 atPt 指定成员点位置做点级淡化决议（clusterRule 不参与）。用时间切片只淡化部分 span 时，各小圆只跟随自己所在侧的淡化状态（团的一侧淡化一侧不淡化），可与整体聚合类样式对照。本样式不渲染点。",
+  "code": "// 验证 line ref 的 atPt 参数（团内空间差异化淡化，2026-10-20 实施，文档 8.3-2 末条）：\n// 团内每个成员点画以其首条线路颜色填充的小圆，按 atPt 指定成员点位置做点级决议\nregister('staStyle', {\n    id: 'verify-atpt',\n    displayName: '验证-atPt逐点决议',\n    drawPoint: function () {},\n    drawCluster: function (info, layers) {\n        var ctx = layers.core\n        for (var i = 0; i < info.pts.length; i++) {\n            var pt = info.pts[i]\n            var l = pt.relatedLines[0]\n            if (!l) continue\n            ctx.beginPath()\n            ctx.arc(pt.pos[0], pt.pos[1], 5, 0, Math.PI * 2)\n            ctx.fillStyle = { $colorRef: 'line', lineId: l.id, atPt: pt.id }\n            ctx.fill()\n        }\n    }\n})\n"
+}

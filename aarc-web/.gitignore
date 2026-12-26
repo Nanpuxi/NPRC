@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 排除自动生成的文件
+public/vavTimestamp.txt
+public/gitInfo.json
+public/apiGenerated.ts
+
+# 排除无需记录的“最近更新”文件
+public/recentUpdates.json
+
+# prebuild 从仓库根复制的许可证（见 scripts/copy-license.mjs）
+public/LICENSE.txt

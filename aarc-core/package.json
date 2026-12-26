@@ -1,0 +1,64 @@
+{
+  "name": "aarc-core",
+  "private": "true",
+  "version": "0.0.0",
+  "type": "module",
+  "author": {
+    "name": "Au"
+  },
+  "license": "AGPL-3.0",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=11 <12"
+  },
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run",
+    "type-check": "vue-tsc --noEmit",
+    "lab:sta-style": "cross-env STASTYLE_LAB_DIR=../staStyleLab vitest run src/tests/lab/staStyleLab.test.ts",
+    "lab:sta-style:png": "cross-env STASTYLE_LAB_DIR=../staStyleLab STASTYLE_LAB_PNG=1 vitest run src/tests/lab/staStyleLab.test.ts",
+    "lab:tag-style": "cross-env TAGSTYLE_LAB_DIR=../tagStyleLab vitest run src/tests/lab/tagStyleLab.test.ts",
+    "lab:tag-style:png": "cross-env TAGSTYLE_LAB_DIR=../tagStyleLab TAGSTYLE_LAB_PNG=1 vitest run src/tests/lab/tagStyleLab.test.ts",
+    "lab:custom-tool": "cross-env CUSTOMTOOL_LAB_DIR=../customToolLab vitest run src/tests/lab/customToolLab.test.ts",
+    "lab:custom-tool:png": "cross-env CUSTOMTOOL_LAB_DIR=../customToolLab CUSTOMTOOL_LAB_PNG=1 vitest run src/tests/lab/customToolLab.test.ts",
+    "lab:perf": "cross-env PERF_LAB_DIR=../perfLab vitest run src/tests/lab/perfLab.test.ts",
+    "lab:perf:png": "cross-env PERF_LAB_DIR=../perfLab PERF_LAB_PNG=1 vitest run src/tests/lab/perfLab.test.ts",
+    "lab:perf:edit": "cross-env PERF_LAB_DIR=../perfLab vitest run src/tests/lab/perfLabEdit.test.ts"
+  },
+  "dependencies": {
+    "@aurouscia/au-color-picker": "^2.2.0",
+    "@aurouscia/au-undo-redo": "^1.1.0",
+    "@aurouscia/image-compress": "0.2.0",
+    "@aurouscia/keyboard-shortcut": "^3.0.0",
+    "@aurouscia/sandbox-runner": "0.0.3",
+    "@aurouscia/svgcanvas": "^2.6.1",
+    "bowser": "^2.14.1",
+    "color": "^5.0.3",
+    "color-convert": "^3.1.3",
+    "copy-to-clipboard": "^4.0.2",
+    "omggif": "^1.0.10",
+    "pinia": "^4.0.3",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "pinyin-pro": "^3.29.4",
+    "rfdc": "^1.4.1",
+    "svgo": "^4.1.0",
+    "to-jyutping": "^3.1.1",
+    "upng-js": "^2.1.0",
+    "vue": "^3.5.42"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.13",
+    "@types/color": "^4.2.1",
+    "@types/node": "^26.4.1",
+    "@types/omggif": "^1.0.5",
+    "@types/upng-js": "^2.1.5",
+    "cross-env": "^10.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11",
+    "vue-tsc": "^3.3.11"
+  }
+}

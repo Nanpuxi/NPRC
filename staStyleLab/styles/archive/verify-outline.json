@@ -1,0 +1,5 @@
+{
+  "name": "验证-团轮廓outline",
+  "description": "验证 StaClusterInfo.outline（宿主按 clustersToPolys 规则算好的团轮廓多边形）：每个换乘团在 body 槽显示紧贴成员点排的红色细多边形；移动成员点、切换点的 dir/free 后轮廓应随之更新。退化团显示灰点。本样式不渲染点。",
+  "code": "// 验证 StaClusterInfo.outline（宿主按 clustersToPolys 规则算好的团轮廓多边形）\nregister('staStyle', {\n    id: 'verify-outline',\n    displayName: '验证-团轮廓outline',\n    drawPoint: function () {},\n    drawCluster: function (info, layers) {\n        if (info.ill) {\n            layers.body.beginPath()\n            layers.body.arc(info.outline[0][0], info.outline[0][1], 6, 0, Math.PI * 2)\n            layers.body.fillStyle = '#999999'\n            layers.body.fill()\n            return\n        }\n        var ctx = layers.body\n        ctx.beginPath()\n        ctx.moveTo(info.outline[0][0], info.outline[0][1])\n        for (var i = 1; i < info.outline.length; i++)\n            ctx.lineTo(info.outline[i][0], info.outline[i][1])\n        ctx.closePath()\n        ctx.lineWidth = 2\n        ctx.lineJoin = 'round'\n        ctx.strokeStyle = '#e02020'\n        ctx.stroke()\n    }\n})\n"
+}

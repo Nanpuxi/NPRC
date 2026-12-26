@@ -1,0 +1,5 @@
+{
+  "name": "验证-线路色引用ref",
+  "description": "验证 relatedLines[].color.ref（点级 line ColorRef）：站点显示第一条相关线路的颜色，无线路的点显示灰色（palette.mark）。开启时间预览/强调使线路淡化后，站点颜色应逐帧同步变灰（引用由回放器每帧解析，不触发重录）；且按“该点相邻 span”决议——只淡化一侧 span 时该点保持原色，相邻 span 全淡化才变灰。本样式不渲染换乘团。",
+  "code": "// 验证 relatedLines[].color.ref（点级 line ColorRef，淡化逐帧跟随）\nregister('staStyle', {\n    id: 'verify-lineref',\n    displayName: '验证-线路色引用ref',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        var l = info.relatedLines[0]\n        ctx.beginPath()\n        ctx.arc(x, y, 6 * info.size, 0, Math.PI * 2)\n        ctx.fillStyle = l ? l.color.ref : { $colorRef: 'palette', key: 'mark' }\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "验证-背景挖空bg擦除",
+  "description": "验证背景挖空（擦除语义，文档第 3 节解析规则末条）：站点处先以 frame.palette.bg 字符串色画大圆、再画红色小点——线路在站点处应被背景色圆“挖断”；线路淡化时挖空圆颜色不变（字符串烘焙色不参与淡化映射）。修改配置 bgColor 后挖空圆颜色应跟随（palette 属录制指纹，触发重录）。本样式不渲染换乘团。",
+  "code": "// 验证背景挖空（擦除语义）：先以 frame.palette.bg 字符串色画大圆挖断线路，再画红色小点\nregister('staStyle', {\n    id: 'verify-erase',\n    displayName: '验证-背景挖空bg擦除',\n    drawPoint: function (info, ctx, frame) {\n        var x = info.pos[0], y = info.pos[1], s = info.size\n        ctx.beginPath()\n        ctx.arc(x, y, 10 * s, 0, Math.PI * 2)\n        ctx.fillStyle = frame.palette.bg\n        ctx.fill()\n        ctx.beginPath()\n        ctx.arc(x, y, 4 * s, 0, Math.PI * 2)\n        ctx.fillStyle = '#e02020'\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

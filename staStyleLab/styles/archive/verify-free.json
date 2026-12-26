@@ -1,0 +1,5 @@
+{
+  "name": "验证-free点",
+  "description": "验证 StaPointInfo.free：仅 free 点显示绿色空心方框，其余点不渲染。切换点的 free 属性应立即出现/消失。本样式不渲染换乘团。",
+  "code": "// 验证 StaPointInfo.free：仅 free 点显示绿色空心方框\nregister('staStyle', {\n    id: 'verify-free',\n    displayName: '验证-free点',\n    drawPoint: function (info, ctx) {\n        if (!info.free) return\n        var x = info.pos[0], y = info.pos[1]\n        var r = 8 * info.size\n        ctx.lineWidth = 1.5 * info.size\n        ctx.strokeStyle = '#2e7d32'\n        ctx.strokeRect(x - r, y - r, 2 * r, 2 * r)\n    },\n    drawCluster: function () {}\n})\n"
+}

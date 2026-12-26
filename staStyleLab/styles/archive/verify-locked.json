@@ -1,0 +1,5 @@
+{
+  "name": "验证-锁定线路locked",
+  "description": "验证 relatedLines[].locked：仅当点的全部相关线路都锁定时显示黑色方块，其余点不渲染。锁定/解锁任一线路应立即出现/消失；无线路的点不显示。本样式不渲染换乘团。",
+  "code": "// 验证 relatedLines[].locked：仅当点的全部相关线路都锁定时显示黑色方块\nregister('staStyle', {\n    id: 'verify-locked',\n    displayName: '验证-锁定线路locked',\n    drawPoint: function (info, ctx) {\n        var rl = info.relatedLines\n        if (rl.length === 0) return\n        var allLocked = true\n        for (var i = 0; i < rl.length; i++) {\n            if (!rl[i].locked) { allLocked = false; break }\n        }\n        if (!allLocked) return\n        var x = info.pos[0], y = info.pos[1]\n        var r = 6 * info.size\n        ctx.fillStyle = '#222222'\n        ctx.fillRect(x - r, y - r, 2 * r, 2 * r)\n    },\n    drawCluster: function () {}\n})\n"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "验证-调色板与导出帧",
+  "description": "验收清单：所有标签只画文本（无底板）；普通帧文字取副文本色（textTagSubFontColorHex，偏灰），导出帧取主文本色（textTagFontColorHex，偏深）——画廊网格中同名场景的 normal 与 exporting 两格文字颜色应可区分；字号跟随 palette.textTagFontSizeBase。",
+  "code": "register('tagStyle', {\n    id: 'verify-palette-exporting',\n    displayName: '验证-调色板与导出帧',\n    drawTag(info, ctx, frame) {\n        const t = info.tag\n        const text = (t.text && t.text.trim()) || '示例'\n        ctx.font = { fontSize: frame.palette.textTagFontSizeBase }\n        ctx.textAlign = 'center'\n        ctx.textBaseline = 'middle'\n        ctx.fillStyle = frame.exporting\n            ? { $colorRef: 'palette', key: 'textTagFontColorHex' }\n            : { $colorRef: 'palette', key: 'textTagSubFontColorHex' }\n        ctx.fillText(text, t.pos[0], t.pos[1])\n    }\n})"
+}

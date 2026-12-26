@@ -1,0 +1,5 @@
+{
+  "name": "验证-车站团垫底clusterZOrder",
+  "description": "验证叠放次序声明 clusterZOrder: 'under'（2026-10-27 实施）：渲染内容与内置 default 完全一致（点/团/链接全部空函数体委托，\"空着 = 默认\"），唯一区别是\"车站团+连线\"整体垫在\"线路+车站\"之下。验证点：①编辑器中把本样式加入样式链后，线路与换乘团/连线的交叠处应看到线路压过团的轮廓与链接（默认行为是团轮廓盖住线路、链接盖在线路之上）；移出链后恢复团在上。②站名、文字标签仍在最上层不受影响。③导出（PNG/SVG）与编辑器内一致（走同一 renderMainCvs）。④画廊实战存档图（gallery/验证-车站团垫底clusterZOrder@real.png）中线路应压过团与链接——与默认样式的 @real 图对照即见差异；画廊网格图（原子样例按点/团/链接分格，无线路底衬交错）看不出顺序差异，属预期。",
+  "code": "// 验证-车站团垫底（clusterZOrder: 'under'，2026-10-27 实施）：\n// 渲染内容全部委托内置 default（\"空着 = 默认\"，沿链下传后由链尾 default 兜底），\n// 故点/团/链接的外观与内置完全一致；唯一差别是声明叠放次序——\"车站团+连线\"\n// 整体垫在\"线路+车站\"之下（团/链内部三槽交错协议不变；站名、标签仍在最上层）。\nregister('staStyle', {\n    id: 'verify-cluster-under',\n    displayName: '验证-车站团垫底',\n    clusterZOrder: 'under',\n    drawPoint(info, ctx, frame) {\n        //空函数体 = 全部点委托 default（点外观与内置一致）\n    },\n    drawCluster(info, layers, frame) {\n        //空函数体 = 团的全部槽位委托 default（团外观与内置一致）\n    }\n    //drawLink 整个不提供 = 全部链接委托 default（链接外观与内置一致）\n})\n"
+}

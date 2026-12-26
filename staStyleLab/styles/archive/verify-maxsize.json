@@ -1,0 +1,5 @@
+{
+  "name": "验证-团尺寸maxStaSize",
+  "description": "验证 StaClusterInfo.maxStaSize（兼带验证 bbox）：团 bbox 中心显示半径正比于 maxStaSize 的青色圆。增大团内某成员点的尺寸（线路 ptSize）后圆应变大。本样式不渲染点。",
+  "code": "// 验证 StaClusterInfo.maxStaSize 与 bbox：bbox 中心画半径正比于 maxStaSize 的圆\nregister('staStyle', {\n    id: 'verify-maxsize',\n    displayName: '验证-团尺寸maxStaSize',\n    drawPoint: function () {},\n    drawCluster: function (info, layers) {\n        var cx = (info.bbox[0] + info.bbox[2]) / 2\n        var cy = (info.bbox[1] + info.bbox[3]) / 2\n        layers.core.beginPath()\n        layers.core.arc(cx, cy, 8 * info.maxStaSize, 0, Math.PI * 2)\n        layers.core.fillStyle = '#00838f'\n        layers.core.fill()\n    }\n})\n"
+}

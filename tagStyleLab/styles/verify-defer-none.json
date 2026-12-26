@@ -1,0 +1,5 @@
+{
+  "name": "验证-委托与隐藏",
+  "description": "验收清单：forId 线路标签委托 default（画廊中这些格子显示默认样式渲染结果）；纯文本标签画成红色小圆点；active 标签显式隐藏（'none'，画廊中该格为空白——编辑器内 active 由宿主兜底、不会真隐藏，属预期差异）。",
+  "code": "register('tagStyle', {\n    id: 'verify-defer-none',\n    displayName: '验证-委托与隐藏',\n    drawTag(info, ctx) {\n        if (info.active)\n            return 'none'\n        if (info.tag.forId)\n            return 'default'\n        ctx.fillStyle = '#E8503F'\n        ctx.beginPath()\n        ctx.arc(info.tag.pos[0], info.tag.pos[1], 6, 0, Math.PI * 2)\n        ctx.fill()\n    }\n})"
+}

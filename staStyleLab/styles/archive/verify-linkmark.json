@@ -1,0 +1,5 @@
+{
+  "name": "验证-链接团标记linkMark",
+  "description": "验证 StaClusterInfo.isFromLink 与 linkMark 槽：仅“点链接生成的团”（站外换乘链接）显示橙色虚线圆，普通换乘团不显示。删除链接后标记应消失。本样式不渲染点。",
+  "code": "// 验证 isFromLink 与 linkMark 槽：仅点链接生成的团显示橙色虚线圆\nregister('staStyle', {\n    id: 'verify-linkmark',\n    displayName: '验证-链接团标记linkMark',\n    drawPoint: function () {},\n    drawCluster: function (info, layers) {\n        if (!info.isFromLink || !layers.linkMark) return\n        var cx = (info.bbox[0] + info.bbox[2]) / 2\n        var cy = (info.bbox[1] + info.bbox[3]) / 2\n        var ctx = layers.linkMark\n        ctx.setLineDash([3, 3])\n        ctx.lineWidth = 1.5\n        ctx.strokeStyle = '#ef6c00'\n        ctx.beginPath()\n        ctx.arc(cx, cy, 10 * info.maxStaSize, 0, Math.PI * 2)\n        ctx.stroke()\n    }\n})\n"
+}

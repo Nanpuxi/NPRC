@@ -1,0 +1,5 @@
+{
+  "name": "验证-支线取主线色parent",
+  "description": "验证 relatedLines[].parent（线路族判定与主线查找）：支线站点用主线 id 的 line ref 着色，应与主线站点同色；主线/普通线站点显示自身第一条线颜色；无线路的点显示灰色。给主线改色时支线站点应同步变化。本样式不渲染换乘团。",
+  "code": "// 验证 relatedLines[].parent（线路族判定与主线查找）：\n// 支线站点用主线 id 的 line ref 着色，应与主线站点同色\nregister('staStyle', {\n    id: 'verify-parent',\n    displayName: '验证-支线取主线色parent',\n    drawPoint: function (info, ctx) {\n        var x = info.pos[0], y = info.pos[1]\n        var rl = info.relatedLines\n        var branch = null\n        for (var i = 0; i < rl.length; i++) {\n            if (rl[i].parent) { branch = rl[i]; break }\n        }\n        var paint\n        if (branch) paint = { $colorRef: 'line', lineId: branch.parent }\n        else if (rl[0]) paint = rl[0].color.ref\n        else paint = { $colorRef: 'palette', key: 'mark' }\n        ctx.beginPath()\n        ctx.arc(x, y, 6 * info.size, 0, Math.PI * 2)\n        ctx.fillStyle = paint\n        ctx.fill()\n    },\n    drawCluster: function () {}\n})\n"
+}

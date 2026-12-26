@@ -1,0 +1,155 @@
+// ===== AARC COPYRIGHT HEADER BEGIN =====
+// Copyright (c) 2024-2026 Au (Aurouscia/au114514/18971501210@189.cn).
+// 本文件属于 AARC 项目，以 AGPLv3（GNU Affero General Public License v3.0）发布。
+// 你可以自由使用、修改和再分发本文件，但须保留一切版权声明；
+// 任何衍生作品（基于本项目修改、从本项目合并更改、从本项目 cherry-pick 提交、从本项目复制粘贴源码等方式）在分发或通过网络向用户提供服务时，必须按 AGPLv3 许可证开源。
+// 完整的许可证文本见仓库根目录的 LICENSE 文件。
+// ===== AARC COPYRIGHT HEADER END =====
+
+// 车站样式/标签样式创作页（StaStyleAuthoring.vue / TagStyleAuthoring.vue）的共享样式。
+// 经各页面的 <style scoped> 内 @use 引入，选择器会带上该页面的 scope 属性。
+
+.section p {
+    color: #4b5563;
+    margin: 10px 0px;
+}
+
+.steps {
+    text-align: left;
+    color: #1e3a8a;
+    padding-left: 30px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 12px;
+
+    li {
+        margin: 8px 0;
+    }
+}
+
+.tips {
+    text-align: left;
+    color: #4b5563;
+    padding-left: 20px;
+
+    li {
+        margin: 8px 0;
+    }
+}
+
+code {
+    background: #f3f4f6;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+}
+
+a {
+    color: cornflowerblue;
+}
+
+.dialogue-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border: 1px solid #93c5fd;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover {
+        background: #dbeafe;
+    }
+
+    .toggle-arrow {
+        font-size: 0.8rem;
+    }
+}
+
+.dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+
+    .turn {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        text-align: left;
+
+        .turn-role {
+            flex-shrink: 0;
+            width: 52px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding-top: 8px;
+            text-align: right;
+        }
+
+        .turn-text {
+            margin: 0;
+            padding: 8px 14px;
+            border-radius: 12px;
+            max-width: 720px;
+            color: #1f2937;
+        }
+
+        &.user .turn-text {
+            background: #eff6ff;
+        }
+
+        &.agent .turn-text {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+    }
+}
+
+.example-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+
+    .gallery-img {
+        flex: 1 1 0;
+        min-width: 0;
+        width: 100%;
+        max-width: 200px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        transition: box-shadow 0.2s, transform 0.2s;
+
+        &:hover {
+            box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.28);
+            transform: translate(3px, 4px);
+        }
+    }
+}
+
+@media (max-width: 450px) {
+    .example-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        .gallery-img {
+            max-width: none;
+        }
+    }
+}
+
+.example-image {
+    display: block;
+    margin-top: 16px;
+    max-width: 260px;
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
